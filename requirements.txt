@@ -1,8 +1,10 @@
+
 Flask
 gunicorn
 joblib
+numpy==1.26.4
+scipy==1.15.3
 scikit-learn==1.7.1
 transformers
 torch
-pandas
-numpy
+pandas==2.2.3

@@ -1,8 +1,9 @@
 Flask
 gunicorn
 joblib
-scikit-learn==1.7.1
+numpy
+scipy
+scikit-learn
 transformers
 torch
 pandas
-numpy

@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Complaint | ComplaintIQ</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                💬 Complaint<span>IQ</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="{{url_for('home')}}" class="sidebar-link">
+                    <span>⌂</span> Home
+                </a>
+
+                <a href="{{url_for('register_complaint')}}" class="sidebar-link active">
+                    <span>＋</span> Register Complaint
+                </a>
+
+                <a href="{{url_for('dashboard')}}" class="sidebar-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="{{url_for('profile')}}" class="sidebar-link">
+                    <span>♙</span> Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="{{url_for('login')}}" class="sidebar-link">
+                    <span>↪</span> Logout
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Register Complaint</h2>
+                    <p>Submit your complaint for AI-powered analysis</p>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-avatar">G</div>
+                    <span>Welcome,{{ session["user_name"] }}</span>
+                </div>
+            </header>
+
+
+            <!-- Complaint Form -->
+            <section class="complaint-form-card">
+
+                <h2>Complaint Details</h2>
+
+                <p class="form-intro">
+                    Please provide details about your complaint.
+                    Our AI system will analyze it and recommend
+                    the appropriate department.
+                </p>
+
+                <form href="{{url_for('home')}}" method="POST">
+
+                    <div class="form-group">
+                        <label for="complaint-title">
+                            Complaint Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="complaint-title"
+                            name="title"
+                            placeholder="Enter a short complaint title"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="reference">
+                            Reference Number (Optional)
+                        </label>
+
+                        <input
+                            type="text"
+                            id="reference"
+                            name="reference"
+                            placeholder="Enter your transaction or reference number"
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="complaint">
+                            Complaint Description
+                        </label>
+
+                        <textarea
+                            id="complaint"
+                            name="complaint"
+                            rows="8"
+                            placeholder="Describe your complaint in detail..."
+                            required
+                        ></textarea>
+                    </div>
+
+
+                    <div class="form-note">
+                        <strong>AI Analysis:</strong>
+                        Your complaint will be analyzed for category,
+                        sentiment, and department recommendation.
+                    </div>
+
+
+                    <button type="submit" class="complaint-submit">
+                        Submit Complaint →
+                    </button>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

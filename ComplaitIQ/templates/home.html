@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home | ComplaintIQ</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                💬 Complaint<span>IQ</span>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="{{url_for('home')}}" class="sidebar-link active">
+                    <span>⌂</span> Home
+                </a>
+
+                <a href="{{url_for('register_complaint')}}" class="sidebar-link">
+                    <span>＋</span> Register Complaint
+                </a>
+
+                <a href="{{url_for('dashboard')}}" class="sidebar-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="{{url_for('profile')}}" class="sidebar-link">
+                    <span>♙</span> Profile
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('logout') }}" class="sidebar-link">
+                    <span>↪</span> Logout
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Home</h2>
+                    <p>Welcome to your ComplaintIQ workspace</p>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-avatar">G</div>
+                    <span>Welcome, {{ session["user_name"] }}</span>
+                </div>
+            </header>
+
+
+            <!-- Welcome Section -->
+            <section class="welcome-card">
+
+                <div>
+                    <h1>Welcome to ComplaintIQ!</h1>
+
+                    <p>
+                        Manage your complaints and get intelligent
+                        insights with AI-powered complaint analysis.
+                    </p>
+
+                    <a href="{{url_for('register_complaint')}}" class="primary-btn">
+                        Register a Complaint →
+                    </a>
+                </div>
+
+            </section>
+
+
+            <!-- Summary Cards -->
+            <section class="summary-section">
+
+                <h2>Complaint Overview</h2>
+
+                <div class="summary-cards">
+
+                    <div class="summary-card">
+                        <p>Total Complaints</p>
+                        <h3>{{ total_complaint }}</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Pending</p>
+                        <h3>{{ pending_complaint }}</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>In Progress</p>
+                        <h3>{{ inprogress_complaint }}</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Resolved</p>
+                        <h3>{{ resolved_complaint }}</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+
+                <h2>Quick Actions</h2>
+
+                <div class="action-card">
+
+                    <h3>Submit a New Complaint</h3>
+
+                    <p>
+                        Submit your complaint and let AI analyze
+                        its category and sentiment.
+                    </p>
+
+                    <a href="{{url_for('register_complaint')}}">
+                        Register Complaint →
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

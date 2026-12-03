@@ -1,0 +1,8 @@
+Flask
+gunicorn
+joblib
+scikit-learn==1.7.1
+transformers
+torch
+pandas
+numpy

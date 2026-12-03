@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | ComplaintIQ</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <span class="logo-icon">C</span>
+          <h2>ComplaintIQ</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="{{ url_for('home') }}">🏠 Home</a>
+          <a href="{{ url_for('register_complaint') }}"
+            >📝 Register Complaint</a
+          >
+          <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+          <a href="{{ url_for('profile') }}" class="active">👤 Profile</a>
+          <a href="{{ url_for('logout') }}">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="topbar">
+          <div>
+            <h1>My Profile</h1>
+            <p>Manage your account information</p>
+          </div>
+        </div>
+
+        <!-- Profile Card -->
+        <section class="profile-card">
+          <div class="profile-header">
+            <div class="profile-avatar"> {{ user[0][0]|upper if user and user[0] else "U" }}</div>
+
+            <div>
+              <h2>{{ user[0] }}</h2>
+              <p>ComplaintIQ Account</p>
+            </div>
+          </div>
+
+          <form class="profile-form">
+            <div class="profile-form-grid">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input
+    type="text"
+    value="{{ user[0] if user else '' }}"
+    readonly
+/>
+              </div>
+
+              <div class="form-group">
+                <label>Email Address</label>
+                <input
+    type="email"
+    value="{{ user[1] if user else '' }}"
+    readonly
+/>
+              </div>
+
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter your phone number" />
+              </div>
+
+              <div class="form-group">
+                <label>Account Type</label>
+                <input type="text" value="Registered User" readonly />
+              </div>
+            </div>
+
+            <button type="button" class="profile-save-btn">Save Changes</button>
+          </form>
+        </section>
+
+        <!-- Account Information -->
+        <section class="account-info-card">
+          <h2>Account Information</h2>
+
+          <div class="account-info-row">
+            <span>Platform</span>
+            <strong>ComplaintIQ</strong>
+          </div>
+
+          <div class="account-info-row">
+            <span>Account Status</span>
+            <strong class="account-status">Active</strong>
+          </div>
+
+          <div class="account-info-row">
+            <span>AI Features</span>
+            <strong>Enabled</strong>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | ComplaintIQ</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                💬 Complaint<span>IQ</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="{{ url_for('home') }}" class="sidebar-link">
+                    <span>⌂</span> Home
+                </a>
+
+                <a href="{{ url_for('register_complaint') }}" class="sidebar-link">
+                    <span>＋</span> Register Complaint
+                </a>
+
+                <a href="{{ url_for('dashboard') }}" class="sidebar-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="{{ url_for('profile') }}" class="sidebar-link">
+                    <span>♙</span> Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('login') }}" class="sidebar-link">
+                    <span>↪</span> Logout
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Monitor your complaint activity and insights</p>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-avatar">G</div>
+                    <span>Welcome, {{ session["user_name"] }}</span>
+                </div>
+            </header>
+
+
+            <!-- Summary Cards -->
+            <section class="dashboard-summary">
+
+                <div class="dashboard-stat">
+                    <div class="stat-icon">📋</div>
+                    <p>Total Complaints</p>
+                    <h3>{{total_complaint}}</h3>
+                    <span>All submitted complaints</span>
+                </div>
+
+                <div class="dashboard-stat">
+                    <div class="stat-icon">⏳</div>
+                    <p>Pending</p>
+                    <h3>{{pending_complaint}}</h3>
+                    <span>Awaiting review</span>
+                </div>
+
+                <div class="dashboard-stat">
+                    <div class="stat-icon">🔄</div>
+                    <p>In Progress</p>
+                    <h3>{{inprogress_complaint}}</h3>
+                    <span>Currently being handled</span>
+                </div>
+
+                <div class="dashboard-stat">
+                    <div class="stat-icon">✓</div>
+                    <p>Resolved</p>
+                    <h3>{{resolved_complaint}}</h3>
+                    <span>Successfully resolved</span>
+                </div>
+
+            </section>
+
+<!-- Analytics -->
+{% for category in categories %}
+
+    {% set count = category_counts.get(category, 0) %}
+
+    {% if max_category_count > 0 %}
+        {% set bar_width = (count / max_category_count * 100)|round(0) %}
+    {% else %}
+        {% set bar_width = 0 %}
+    {% endif %}
+
+    <div class="category-row">
+
+        <div class="category-label">
+            <span>{{ category }}</span>
+            <span>{{ count }}</span>
+        </div>
+
+        <div class="category-track">
+            <div class="category-fill "style="width: {{ bar_width }}%;">
+            </div>
+        </div>
+
+    </div>
+
+{% endfor %}
+
+                <div class="analytics-card">
+
+                    <h3>Sentiment Analysis</h3>
+                    <p class="analytics-subtitle">
+                        AI-powered customer sentiment
+                    </p>
+
+                    <div class="sentiment-item">
+                        <span class="sentiment-dot negative"></span>
+                        <span>Negative</span>
+                        <strong>{{negative_count}}</strong>
+                    </div>
+
+                    <div class="sentiment-item">
+                        <span class="sentiment-dot positive"></span>
+                        <span>Positive</span>
+                        <strong>{{positive_count}}</strong>
+                    </div>
+
+                    <div class="sentiment-item">
+                        <span class="sentiment-dot neutral"></span>
+                        <span>Neutral</span>
+                        <strong>{{neutral_count}}</strong>
+                    </div>
+
+                    <div class="sentiment-note">
+                        Sentiment results will appear after
+                        complaints are analyzed.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Complaints -->
+           
+<section class="recent-complaints">
+
+    <div class="recent-header">
+        <h2>Recent Complaints</h2>
+
+        <a href="{{ url_for('register_complaint') }}">
+            + New Complaint
+        </a>
+    </div>
+
+    {% if recent_complaints %}
+
+        {% for complaint in recent_complaints %}
+
+            <div class="recent-complaint-card">
+
+                <h3>{{ complaint[1] }}</h3>
+
+                <p>
+                    Category: {{ complaint[2] or "Not Classified" }}
+                </p>
+
+                <p>
+                    Status: {{ complaint[3] or "Pending" }}
+                </p>
+
+                <p>
+                    Date: {{ complaint[4] }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-complaints">
+            <div class="empty-icon">📄</div>
+
+            <h3>No Complaints Yet</h3>
+
+            <p>
+                Your submitted complaints will appear here.
+            </p>
+
+            <a href="{{ url_for('register_complaint') }}" class="primary-btn">
+                Register Complaint
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

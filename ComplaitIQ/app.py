@@ -5,7 +5,6 @@ from werkzeug.security import generate_password_hash,check_password_hash
 from functools import wraps
 import joblib 
 import os 
-from transformers import pipeline
 
 
 app = Flask(__name__)
@@ -19,11 +18,9 @@ category_encoder = joblib.load(
     os.path.join(BASE_DIR, "models/category_encoder.pkl")
 )
 
-sentiment_model = pipeline(
-    "sentiment-analysis",
-    model="distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+sentiment_model =joblib.load(
+    os.path.join(BASE_DIR, "models/naive_bayes.pkl")
 )
-
 def create_database():
     conn=sqlite3.connect("complaintiq.db")
 
@@ -204,8 +201,11 @@ def register_complaint():
         print("Predicted label:", predicted_label)
         print("Predicted category:", predicted_category)
 
-        sentiment_result=sentiment_model(complaint)[0]
-        sentiment=sentiment_result["label"]
+        sentiment_prediction=sentiment_model.predict([complaint])[0]
+        if sentiment_prediction == 1:
+            sentiment = "Positive"
+        else:
+            sentiment = "Negative"
 
         print(sentiment)
         
